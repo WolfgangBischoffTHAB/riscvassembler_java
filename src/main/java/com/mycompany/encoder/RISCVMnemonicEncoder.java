@@ -1439,14 +1439,12 @@ public class RISCVMnemonicEncoder implements MnemonicEncoder {
 
         byte rd = (byte) asmLine.register_0.getIndex();
 
-        // int imm = asmLine.numeric_1.intValue();
-
-        // // DEBUG
-        // if (asmLine.referencedTarget == null) {
-        // System.out.println(asmLine);
-        // }
-
-        long offset = asmLine.referencedTarget.getOffset() - asmLine.getOffset();
+        long offset = 0;
+        if (asmLine.referencedTarget == null) {
+            offset = asmLine.numeric_1;
+        } else {
+            offset = asmLine.referencedTarget.getOffset() - asmLine.getOffset();
+        }
 
         // DEBUG
         // System.out.println(offset + " = " + asmLine.referencedTarget.getOffset() + "

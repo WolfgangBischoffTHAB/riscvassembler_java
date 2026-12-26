@@ -23,15 +23,26 @@ main:
     # vsetvli         t0, t0, e8,mf4,tu,mu
     # vsetvli         t0, t0, e8,mf8,tu,mu
 
+    # AVL application vector length
     li              t0, 32
     # vsetvli         t0, t0, e8,m2,tu,mu
-    # vsetvli         t0, t0, e8,m1,tu,mu
-    vsetvli         t0, t0, e8,mf2,tu,mu
+    vsetvli         t0, t0, e8,m1,tu,mu
+    # vsetvli         t0, t0, e8,mf2,tu,mu
 
+    #
+    # perform a single iteration of strip-mining only!
+    # The vector engine will use the ALU-nodes it has.
+    # If the vector is larger, only the first batch is processed!
+    #
+
+    # load scalar to add to the vector
     li              t0, 1
 
+    # load the vector from an address contained in a0
     vle8.v          v0, (a0)
+    # perform the scalar addition
     vadd.vx         v0, v0, t0
+    # store vector back
     vse8.v          v0, (a0)
 
     la              a0, vdata_start

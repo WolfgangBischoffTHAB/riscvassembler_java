@@ -51,6 +51,7 @@ public class FileHandling {
         if (!fileMap.containsKey(fileHandle)) {
             throw new RuntimeException("no handle!");
         }
+
         FileDescriptor fileDescriptor = fileMap.get(fileHandle);
 
         // if the file has not been opened, open it
@@ -84,8 +85,8 @@ public class FileHandling {
      * SEEK_SET	Der Start des Streams markiert den Ursprung.
      * SEEK_CUR	Aktuelle Position im Stream setzt den Ursprung.
      * SEEK_END	Das Ende des Streams wird als Ursprung gewählt.
-     * @throws IOException 
-     * 
+     * @throws IOException
+     *
      * @return Returns an int value which is zero if successful and non-zero if an error occurred.
      */
     public int fseek(int fileHandle, int newSeekPosition, int seekMode) {
@@ -118,8 +119,8 @@ public class FileHandling {
 
         fileMap.remove(fileHandle);
         filenameMap.remove(fileDescriptor.filepath);
-        
+
         fileDescriptor.fileInputStream.close();
     }
-    
+
 }

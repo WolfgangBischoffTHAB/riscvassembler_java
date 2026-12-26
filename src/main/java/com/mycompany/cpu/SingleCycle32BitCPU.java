@@ -143,9 +143,9 @@ public class SingleCycle32BitCPU extends AbstractCPU {
 
     private static final long VLEN = 128;
 
-    // private static final double ALU_NODE_COUNT = 4;
+    private static final double ALU_NODE_COUNT = 4;
     // private static final double ALU_NODE_COUNT = 16;
-    private static final double ALU_NODE_COUNT = 32;
+    // private static final double ALU_NODE_COUNT = 32;
 
     /**
      * user specified grouping
@@ -225,8 +225,9 @@ public class SingleCycle32BitCPU extends AbstractCPU {
             return false;
         }
 
+        // DEBUG
         if (pc == 0xFFFFF158) {
-            System.out.println("tets");
+            System.out.println("test");
         }
 
         // DECODE - use decoder to turn 32 bits into an instruction ASM Line including
@@ -253,6 +254,8 @@ public class SingleCycle32BitCPU extends AbstractCPU {
         // }
 
         for (AsmLine<?> asmLine : asmLines) {
+
+            System.out.println(asmLine.toString());
 
             if (asmLine.mnemonic == null) {
 
@@ -321,12 +324,15 @@ public class SingleCycle32BitCPU extends AbstractCPU {
         }
 
         // DEBUG output ASM line
-        if (logger.isInfoEnabled()) {
-            logger.info(asmLine.toString());
+        if (logger.isTraceEnabled()) {
+
+            logger.trace(asmLine.toString());
+
             if (asmLine.pseudoInstructionAsmLine != null) {
-                logger.info(asmLine.pseudoInstructionAsmLine.toString());
+                logger.trace(asmLine.pseudoInstructionAsmLine.toString());
             }
-            logger.info(ByteArrayUtil.byteToHex(pc) + ": [" +
+
+            logger.trace(ByteArrayUtil.byteToHex(pc) + ": [" +
                     ByteArrayUtil.byteToHex(asmLine.instruction, null, "%1X")
                     + "] " + asmLine.toString());
         }

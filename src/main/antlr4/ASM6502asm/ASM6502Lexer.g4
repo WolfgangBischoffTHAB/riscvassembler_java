@@ -101,10 +101,16 @@ I_BVS : B V S ; // Branch on oVerflow Set
 
 //I_CALL : C A L L ;
 I_CLC : C L C ;
+I_CPY : C P Y ;
+
+I_DEX : D E X ;
+I_DEY : D E Y ;
 
 //I_ECALL : E C A L L ;
 
 I_INC : I N C ;
+I_INX : I N X ;
+I_INY : I N Y ;
 
 //I_J : J ;
 //I_JR : J R ;
@@ -112,10 +118,13 @@ I_INC : I N C ;
 //I_JALR : J A L R ;
 
 I_JMP : J M P ;
+I_JSR : J S R ;
 
 //I_LA : L A ;
 //I_LD : L D ;
 I_LDA : L D A ;
+I_LDX : L D X ;
+I_LDY : L D Y ;
 //I_LW : L W ;
 //I_LH : L H ;
 //I_LB : L B ;
@@ -134,7 +143,9 @@ I_LDA : L D A ;
 //I_RET : R E T ;
 
 I_STA : S T A ;
-I_SEC : S E C ; 
+I_STX : S T X ;
+I_STY : S T Y ;
+I_SEC : S E C ;
 //I_SLT : S L T ;
 //I_SRAI : S R A I ;
 //I_SRLI : S R L I ;
@@ -145,6 +156,9 @@ I_SEC : S E C ;
 //I_SH : S H ;
 //I_SB : S B ;
 //I_SYSCALL : S Y S C A L L ;
+
+I_TAX : T A X ;
+I_TAY : T A Y ;
 
 //I_WFI : W F I ;
 

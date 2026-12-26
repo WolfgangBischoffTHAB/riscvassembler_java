@@ -24,6 +24,12 @@ public class AsmLine<T extends Register> {
 
     public int machineCode;
 
+    public Six502Mnemonic six502Mnemonic;
+
+    public T six6502_register_0 = null;
+    public T six6502_register_1 = null;
+    public T six6502_register_2 = null;
+
     public MIPSMnemonic mipsMnemonic;
 
     public T mips_register_0 = null;
@@ -202,7 +208,7 @@ public class AsmLine<T extends Register> {
 
         stringBuilder.append(Mnemonic.toString(mnemonic)).append(" ");
 
-        boolean outputRegisterAsABI = true;
+        boolean outputRegisterAsABI = !true;
         outputBlock0(stringBuilder, outputRegisterAsABI);
         outputBlock1(stringBuilder, outputRegisterAsABI);
         outputBlock2(stringBuilder, outputRegisterAsABI);

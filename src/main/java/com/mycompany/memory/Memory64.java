@@ -20,7 +20,7 @@ public class Memory64 implements Memory<Long> {
 
     @Override
     public void copy(Long targetAddress, byte[] srcBuffer, Long offsetInSrcBuffer, Long sizeInBytes) {
-        
+
         // memory align address to MB
         long addressAligned = targetAddress & 0xFFFFFFFFFFF00000L;
 
@@ -34,7 +34,7 @@ public class Memory64 implements Memory<Long> {
             memoryBlocksByAddress.put(addressAligned, memoryBlock);
         }
 
-        // address is the location in the destination buffer. 
+        // address is the location in the destination buffer.
         // It is a local offset from the start of the current buffet
         long addr = targetAddress - addressAligned;
 
@@ -42,7 +42,7 @@ public class Memory64 implements Memory<Long> {
         if ((addr + sizeInBytes) > memoryBlock.size) {
             throw new RuntimeException("Data does not fit!");
         }
-        
+
         System.arraycopy(srcBuffer, offsetInSrcBuffer.intValue(), memoryBlock.memory, (int) addr, sizeInBytes.intValue());
     }
 
@@ -144,8 +144,8 @@ public class Memory64 implements Memory<Long> {
         logger.trace(ByteArrayUtil.byteToHex(memoryBlock.memory[offsetAddress + 1]) + " (" + memoryBlock.memory[offsetAddress + 1] + ")");
 
         final int data = ByteArrayUtil.twoByteToInt(
-            memoryBlock.memory[offsetAddress + 0], 
-            memoryBlock.memory[offsetAddress + 1], 
+            memoryBlock.memory[offsetAddress + 0],
+            memoryBlock.memory[offsetAddress + 1],
             byteOrder);
 
         logger.trace(ByteArrayUtil.byteToHex(data));
@@ -169,8 +169,8 @@ public class Memory64 implements Memory<Long> {
         logger.trace(ByteArrayUtil.byteToHex(memoryBlock.memory[offsetAddress + 3]) + " (" + memoryBlock.memory[offsetAddress + 3] + ")");
 
         final int data = ByteArrayUtil.fourByteToInt(
-            memoryBlock.memory[offsetAddress + 0], 
-            memoryBlock.memory[offsetAddress + 1], 
+            memoryBlock.memory[offsetAddress + 0],
+            memoryBlock.memory[offsetAddress + 1],
             memoryBlock.memory[offsetAddress + 2],
             memoryBlock.memory[offsetAddress + 3], byteOrder);
 
@@ -184,14 +184,14 @@ public class Memory64 implements Memory<Long> {
         MemoryBlock memoryBlock = retrieveMemoryBlockByAddress(addr);
         int offsetAddress = (int)(addr - memoryBlock.address);
         final long data = ByteArrayUtil.eightByteToLong(
-            memoryBlock.memory[offsetAddress + 0], 
-            memoryBlock.memory[offsetAddress + 1], 
+            memoryBlock.memory[offsetAddress + 0],
+            memoryBlock.memory[offsetAddress + 1],
             memoryBlock.memory[offsetAddress + 2],
-            memoryBlock.memory[offsetAddress + 3], 
-            memoryBlock.memory[offsetAddress + 4], 
-            memoryBlock.memory[offsetAddress + 5], 
+            memoryBlock.memory[offsetAddress + 3],
+            memoryBlock.memory[offsetAddress + 4],
+            memoryBlock.memory[offsetAddress + 5],
             memoryBlock.memory[offsetAddress + 6],
-            memoryBlock.memory[offsetAddress + 7],            
+            memoryBlock.memory[offsetAddress + 7],
             byteOrder);
 
         logger.trace(ByteArrayUtil.byteToHex(data));
@@ -208,19 +208,19 @@ public class Memory64 implements Memory<Long> {
         int offsetAddress = (int)(addr - memoryBlock.address);
 
         System.arraycopy(
-            
+
             // source and sourceOffset
-            memoryBlock.memory, offsetAddress, 
-            
+            memoryBlock.memory, offsetAddress,
+
             // dest and destOffset
-            rd, rdOffset, 
-            
+            rd, rdOffset,
+
             // how many bytes to copy
             8);
-    }  
+    }
 
     private MemoryBlock retrieveMemoryBlockByAddress(long addr) {
-        
+
         // memory align address to MB
         long addressAligned = addr & 0xFFFFFFFFFFF00000L;
 
@@ -255,7 +255,7 @@ public class Memory64 implements Memory<Long> {
 
         long s = startAddress & 0x00000000ffffffffL;
         long e = endAddress & 0x00000000ffffffffL;
-        
+
         // logger.info(ByteArrayUtil.byteToHex(s));
         // logger.info(ByteArrayUtil.byteToHex(e));
 
@@ -290,5 +290,17 @@ public class Memory64 implements Memory<Long> {
     public void setDecoder(Decoder decoder) {
         this.decoder = decoder;
     }
- 
+
+    @Override
+    public byte readByte(Integer addr, ByteOrder byteOrder) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readByte'");
+    }
+
+    @Override
+    public void readByte(byte[] rvvReg, int rdOffset, long addr, ByteOrder byteOrder) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'readByte'");
+    }
+
 }

@@ -205,6 +205,14 @@ public enum Mnemonic {
     I_VSLL_VI(false),
     I_VID(false),
 
+    //
+    // Matrix Extension ([R]ISC-[V] [M]atrix (= RVM) extension)
+    //
+
+    I_MSETIMLI(false),
+    I_MLE32_M(false),
+    I_MSE32_M(false),
+
     // //
     // // Special instructions to add extended functionality to the emulator
     // //
@@ -445,7 +453,7 @@ public enum Mnemonic {
         }
 
         //
-        // M Extensions
+        // M Extensions - Multiplication operations
         //
 
         else if (mnemonic.equalsIgnoreCase("MUL")) {
@@ -461,7 +469,7 @@ public enum Mnemonic {
         }
 
         //
-        // V Extension (RVV Vector extension)
+        // V Extension ([R]ISC-[V] [V]ector (= RVV) Vector extension)
         //
 
         else if (mnemonic.equalsIgnoreCase("VSETVLI")) {
@@ -500,6 +508,20 @@ public enum Mnemonic {
             return I_VSLL_VI;
         } else if (mnemonic.equalsIgnoreCase("I_VID")) {
             return I_VID;
+        }
+
+        //
+        // Matrix Extension ([R]ISC-[V] [M]atrix (= RVM) extension)
+        //
+
+        else if (mnemonic.equalsIgnoreCase("I_MSETIMLI")) {
+            return I_MSETIMLI;
+        }
+        else if (mnemonic.equalsIgnoreCase("I_MLE32_M")) {
+            return I_MLE32_M;
+        }
+        else if (mnemonic.equalsIgnoreCase("I_MSE32_M")) {
+            return I_MSE32_M;
         }
 
         throw new RuntimeException("Unknown instruction: \"" + mnemonic + "\"");
@@ -742,7 +764,7 @@ public enum Mnemonic {
                 return "csrrci";
 
             //
-            // M Extension
+            // M Extension (Multiplication Operations)
             //
 
             case I_MUL:
@@ -809,6 +831,17 @@ public enum Mnemonic {
                 return "vsll.vi";
             case I_VID:
                 return "vid";
+
+            //
+            // Matrix Extension ([R]ISC-[V] [M]atrix (= RVM) extension)
+            //
+
+            case I_MSETIMLI:
+                return "I_MSETIMLI";
+            case I_MLE32_M:
+                return "I_MLE32_M";
+            case I_MSE32_M:
+                return "I_MSE32_M";
 
             default:
                 throw new RuntimeException("Unknown instruction: \"" + mnemonic + "\"");

@@ -92,9 +92,7 @@ public class RV32IBaseIntegerInstructionSetDecoder implements Decoder {
     /** 0b0100111 */
     private static final int V_EXTENSION_STORE = 0b0100111;
 
-    //
     // NEORV32 - XTEA extensions
-    //
 
     private static final int NEORV32_XTEA_EXTENSION_I_TYPE = 0b0101011;
     private static final int NEORV32_XTEA_EXTENSION_R_TYPE = 0b0001011;
@@ -104,9 +102,11 @@ public class RV32IBaseIntegerInstructionSetDecoder implements Decoder {
     private static final int QUADRANT_1 = 0b01;
     private static final int QUADRANT_2 = 0b10;
 
-    //
     // Compressed instructions (bit [0:1] are not 11)
-    //
+
+    // Matrix Extension ([R]ISC-[V] [M]atrix (= RVM) extension)
+
+    private static final int NEORV32_MATRIX_EXTENSION_OPERATION = 0b1110111;
 
     private int xlen;
 
@@ -1914,6 +1914,28 @@ public class RV32IBaseIntegerInstructionSetDecoder implements Decoder {
                     case 0b111:
                         logger.error("TODO: Not implemented yet! I_VSE64_V");
                         asmLine.mnemonic = Mnemonic.I_VSE64_V;
+                        break;
+                    default:
+                        throw new RuntimeException("Not implemented yet!");
+                }
+                break;
+
+            case NEORV32_MATRIX_EXTENSION_OPERATION:
+                switch (funct3) {
+                    case 0b000:
+                        asmLine.mnemonic = Mnemonic.I_MSETIMLI;
+                        break;
+                    case 0b001:
+                        asmLine.mnemonic = Mnemonic.I_MLE32_M;
+                        asmLine.instruction = data;
+                        asmLine.machineCode = data;
+                        asmLine.register_0 = RISCVRegister.fromIntRVM(rd);
+                        asmLine.numeric_1 = (long) imm_11_0;
+                        asmLine.register_2 = RISCVRegister.fromInt(rs1);
+                        break;
+                    case 0b110:
+                        logger.error("TODO: Not implemented yet! I_VSE32_V");
+                        asmLine.mnemonic = Mnemonic.I_MSE32_M;
                         break;
                     default:
                         throw new RuntimeException("Not implemented yet!");

@@ -231,9 +231,7 @@ public enum RISCVRegister implements Register {
     REG_F30(0x1E),
     REG_F31(0x1F),
 
-    //
     // V-Extension (RVV vector extension)
-    //
 
     REG_V0(0x00),
     // REG_V0_T(0x01),
@@ -244,6 +242,44 @@ public enum RISCVRegister implements Register {
     REG_V3(0x03),
     REG_V4(0x04),
     REG_V5(0x05),
+
+    // Matrix-Extension (RVM - [R]isc-[V] [M]atrix Extension)
+
+    REG_RVM0(0x00),
+    REG_RVM1(0x01),
+    REG_RVM2(0x02),
+    REG_RVM3(0x03),
+    REG_RVM4(0x04),
+    REG_RVM5(0x05),
+    REG_RVM6(0x06),
+    REG_RVM7(0x07),
+    REG_RVM8(0x08),
+    REG_RVM9(0x09),
+
+    REG_RVM10(0x10),
+    REG_RVM11(0x11),
+    REG_RVM12(0x12),
+    REG_RVM13(0x13),
+    REG_RVM14(0x14),
+    REG_RVM15(0x15),
+    REG_RVM16(0x16),
+    REG_RVM17(0x17),
+    REG_RVM18(0x18),
+    REG_RVM19(0x19),
+
+    REG_RVM20(0x20),
+    REG_RVM21(0x21),
+    REG_RVM22(0x22),
+    REG_RVM23(0x23),
+    REG_RVM24(0x24),
+    REG_RVM25(0x25),
+    REG_RVM26(0x26),
+    REG_RVM27(0x27),
+    REG_RVM28(0x28),
+    REG_RVM29(0x29),
+
+    REG_RVM30(0x30),
+    REG_RVM31(0x31),
 
     REG_UNKNOWN(255);
 
@@ -384,41 +420,70 @@ public enum RISCVRegister implements Register {
         }
     }
 
+    /**
+     * V-Extension (RVV Vector Extension)
+     *
+     * @param data
+     * @return
+     */
     public static Register fromIntRVV(final int data) {
 
         switch (data) {
 
-            //
-            // V-Extension (RVV Vector Extension)
-            //
-
             /** 0 */
             case 0x00:
                 return REG_V0;
-            // /** 1 */
-            // case 0x01:
-            //     return REG_V0_T;
             /** 1 */
             case 0x01:
                 return REG_V1;
-            // /** 3 */
-            // case 0x03:
-            //     return REG_V1_T;
             /** 2 */
             case 0x02:
                 return REG_V2;
+            /** 3 */
             case 0x03:
                 return REG_V3;
+            /** 4 */
             case 0x04:
                 return REG_V4;
-            // /** 5 */
-            // case 0x05:
-            //     return REG_V2_T;
+            /** 5 */
             case 0x05:
                 return REG_V5;
 
             default:
                 throw new RuntimeException("Unknown V-Extension register: \"" + data + "\"");
+        }
+    }
+
+    /**
+     * Matrix-Extension (RVM Vector Extension)
+     *
+     * @param data
+     * @return
+     */
+    public static Register fromIntRVM(final int data) {
+
+        switch (data) {
+
+            /** 0 */
+            case 0x00:
+                return REG_RVM0;
+            /** 1 */
+            case 0x01:
+                return REG_RVM1;
+            /** 2 */
+            case 0x02:
+                return REG_RVM2;
+            /** 3 */
+            case 0x03:
+                return REG_RVM3;
+
+            /** 15 */
+            case 0x0F:
+                return REG_RVM15;
+
+
+            default:
+                throw new RuntimeException("Unknown Matrix-Extension register: \"" + data + "\"");
         }
     }
 
@@ -601,6 +666,105 @@ public enum RISCVRegister implements Register {
         }
         else if (register.equalsIgnoreCase("v5")) {
             return REG_V5;
+        }
+
+        // RVM - Matrix-Extension (RVM Vector Extension)
+
+        else if (register.equalsIgnoreCase("m0")) {
+            return REG_RVM0;
+        }
+        else if (register.equalsIgnoreCase("m1")) {
+            return REG_RVM1;
+        }
+        else if (register.equalsIgnoreCase("m2")) {
+            return REG_RVM2;
+        }
+        else if (register.equalsIgnoreCase("m3")) {
+            return REG_RVM3;
+        }
+        else if (register.equalsIgnoreCase("m4")) {
+            return REG_RVM4;
+        }
+        else if (register.equalsIgnoreCase("m5")) {
+            return REG_RVM5;
+        }
+        else if (register.equalsIgnoreCase("m6")) {
+            return REG_RVM6;
+        }
+        else if (register.equalsIgnoreCase("m7")) {
+            return REG_RVM7;
+        }
+        else if (register.equalsIgnoreCase("m8")) {
+            return REG_RVM8;
+        }
+        else if (register.equalsIgnoreCase("m9")) {
+            return REG_RVM9;
+        }
+        else if (register.equalsIgnoreCase("m10")) {
+            return REG_RVM10;
+        }
+        else if (register.equalsIgnoreCase("m11")) {
+            return REG_RVM11;
+        }
+        else if (register.equalsIgnoreCase("m12")) {
+            return REG_RVM12;
+        }
+        else if (register.equalsIgnoreCase("m13")) {
+            return REG_RVM13;
+        }
+        else if (register.equalsIgnoreCase("m14")) {
+            return REG_RVM14;
+        }
+        else if (register.equalsIgnoreCase("m15")) {
+            return REG_RVM15;
+        }
+        else if (register.equalsIgnoreCase("m16")) {
+            return REG_RVM16;
+        }
+        else if (register.equalsIgnoreCase("m17")) {
+            return REG_RVM17;
+        }
+        else if (register.equalsIgnoreCase("m18")) {
+            return REG_RVM18;
+        }
+        else if (register.equalsIgnoreCase("m19")) {
+            return REG_RVM19;
+        }
+        else if (register.equalsIgnoreCase("m20")) {
+            return REG_RVM20;
+        }
+        else if (register.equalsIgnoreCase("m21")) {
+            return REG_RVM21;
+        }
+        else if (register.equalsIgnoreCase("m22")) {
+            return REG_RVM22;
+        }
+        else if (register.equalsIgnoreCase("m23")) {
+            return REG_RVM23;
+        }
+        else if (register.equalsIgnoreCase("m24")) {
+            return REG_RVM24;
+        }
+        else if (register.equalsIgnoreCase("m25")) {
+            return REG_RVM25;
+        }
+        else if (register.equalsIgnoreCase("m26")) {
+            return REG_RVM26;
+        }
+        else if (register.equalsIgnoreCase("m27")) {
+            return REG_RVM27;
+        }
+        else if (register.equalsIgnoreCase("m28")) {
+            return REG_RVM28;
+        }
+        else if (register.equalsIgnoreCase("m29")) {
+            return REG_RVM29;
+        }
+        else if (register.equalsIgnoreCase("m30")) {
+            return REG_RVM30;
+        }
+        else if (register.equalsIgnoreCase("m31")) {
+            return REG_RVM31;
         }
 
         throw new RuntimeException("Unknown register: \"" + register + "\"");
@@ -804,9 +968,75 @@ public enum RISCVRegister implements Register {
             case REG_V5:
                 return "v5";
 
+            // RVM - Matrix-Extension (RVM Vector Extension)
+
+            case REG_RVM0:
+                return "m0";
+            case REG_RVM1:
+                return "m1";
+            case REG_RVM2:
+                return "m2";
+            case REG_RVM3:
+                return "m3";
+            case REG_RVM4:
+                return "m4";
+            case REG_RVM5:
+                return "m5";
+            case REG_RVM6:
+                return "m6";
+            case REG_RVM7:
+                return "m7";
+            case REG_RVM8:
+                return "m8";
+            case REG_RVM9:
+                return "m9";
+            case REG_RVM10:
+                return "m10";
+            case REG_RVM11:
+                return "m11";
+            case REG_RVM12:
+                return "m12";
+            case REG_RVM13:
+                return "m13";
+            case REG_RVM14:
+                return "m14";
+            case REG_RVM15:
+                return "m15";
+            case REG_RVM16:
+                return "m16";
+            case REG_RVM17:
+                return "m17";
+            case REG_RVM18:
+                return "m18";
+            case REG_RVM19:
+                return "m19";
+            case REG_RVM20:
+                return "m20";
+            case REG_RVM21:
+                return "m21";
+            case REG_RVM22:
+                return "m22";
+            case REG_RVM23:
+                return "m23";
+            case REG_RVM24:
+                return "m24";
+            case REG_RVM25:
+                return "m25";
+            case REG_RVM26:
+                return "m26";
+            case REG_RVM27:
+                return "m27";
+            case REG_RVM28:
+                return "m28";
+            case REG_RVM29:
+                return "m29";
+            case REG_RVM30:
+                return "m30";
+            case REG_RVM31:
+                return "m31";
+
             default:
                 throw new RuntimeException("Unknown register: \"" + register.ordinal() + "\"");
-            // return "Unknown register: \"" + register.ordinal() + "\"";
         }
     }
 
@@ -946,9 +1176,7 @@ public enum RISCVRegister implements Register {
             case REG_T6:
                 return "t6";
 
-            //
             // F-Extension
-            //
 
             case REG_F0:
                 return "ft0";
@@ -1015,28 +1243,87 @@ public enum RISCVRegister implements Register {
             case REG_F31:
                 return "ft10";
 
-            //
             // V-Extension (RVV vector extension)
-            //
 
             case REG_V0:
                 return "v0";
-            // case REG_V0_T:
-            //     return "v0.t";
             case REG_V1:
                 return "v1";
-            // case REG_V1_T:
-            //     return "v1.t";
             case REG_V2:
                 return "v2";
-            // case REG_V2_T:
-            //     return "v2.t";
             case REG_V3:
                 return "v3";
             case REG_V4:
                 return "v4";
             case REG_V5:
                 return "v5";
+
+            // RVM - Matrix-Extension (RVM Vector Extension)
+
+            case REG_RVM0:
+                return "m0";
+            case REG_RVM1:
+                return "m1";
+            case REG_RVM2:
+                return "m2";
+            case REG_RVM3:
+                return "m3";
+            case REG_RVM4:
+                return "m4";
+            case REG_RVM5:
+                return "m5";
+            case REG_RVM6:
+                return "m6";
+            case REG_RVM7:
+                return "m7";
+            case REG_RVM8:
+                return "m8";
+            case REG_RVM9:
+                return "m9";
+            case REG_RVM10:
+                return "m10";
+            case REG_RVM11:
+                return "m11";
+            case REG_RVM12:
+                return "m12";
+            case REG_RVM13:
+                return "m13";
+            case REG_RVM14:
+                return "m14";
+            case REG_RVM15:
+                return "m15";
+            case REG_RVM16:
+                return "m16";
+            case REG_RVM17:
+                return "m17";
+            case REG_RVM18:
+                return "m18";
+            case REG_RVM19:
+                return "m19";
+            case REG_RVM20:
+                return "m20";
+            case REG_RVM21:
+                return "m21";
+            case REG_RVM22:
+                return "m22";
+            case REG_RVM23:
+                return "m23";
+            case REG_RVM24:
+                return "m24";
+            case REG_RVM25:
+                return "m25";
+            case REG_RVM26:
+                return "m26";
+            case REG_RVM27:
+                return "m27";
+            case REG_RVM28:
+                return "m28";
+            case REG_RVM29:
+                return "m29";
+            case REG_RVM30:
+                return "m30";
+            case REG_RVM31:
+                return "m31";
 
             default:
                 throw new RuntimeException("Unknown register: \"" + register + "\"");

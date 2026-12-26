@@ -74,19 +74,19 @@ public class App {
 
     private static final boolean OUTPUT_HEX_MACHINE_CODE = false;
 
-    // plain .s assembler source code
-    private static final boolean MACHINE_CODE_SOURCE_ASSEMBLY_FILE = true;
-    private static final boolean MACHINE_CODE_SOURCE_ELF_FILE = false;
+    //// plain .s assembler source code
+    //private static final boolean MACHINE_CODE_SOURCE_ASSEMBLY_FILE = true;
+    //private static final boolean MACHINE_CODE_SOURCE_ELF_FILE = false;
+    //private static final boolean MACHINE_CODE_SOURCE_RAW = false;
+    //private static final boolean MACHINE_CODE_SOURCE_ASCII = false;
+    //private static final boolean LINUX_BOOT_IMAGE_FILE = false;
+
+    // .elf file
+    private static final boolean MACHINE_CODE_SOURCE_ASSEMBLY_FILE = false;
+    private static final boolean MACHINE_CODE_SOURCE_ELF_FILE = true;
     private static final boolean MACHINE_CODE_SOURCE_RAW = false;
     private static final boolean MACHINE_CODE_SOURCE_ASCII = false;
     private static final boolean LINUX_BOOT_IMAGE_FILE = false;
-
-    // // .elf file
-    // private static final boolean MACHINE_CODE_SOURCE_ASSEMBLY_FILE = false;
-    // private static final boolean MACHINE_CODE_SOURCE_ELF_FILE = true;
-    // private static final boolean MACHINE_CODE_SOURCE_RAW = false;
-    // private static final boolean MACHINE_CODE_SOURCE_ASCII = false;
-    // private static final boolean LINUX_BOOT_IMAGE_FILE = false;
 
     // // Raw Machine Code
     // private static final boolean MACHINE_CODE_SOURCE_ASSEMBLY_FILE = false;
@@ -140,20 +140,6 @@ public class App {
         args = new String[1];
         // args[0] = inputFile;
         mainRISCV(args);
-
-        // //
-        // // MIPS
-        // //
-
-        // // args = new String[1];
-        // String inputFile = "src/test/resources/mipsasm/examples/basic_example.asm";
-        // // String inputFile = "src/test/resources/mipsasm/instructions/add.asm";
-        // args[0] = inputFile;
-        // mainMIPS(args);
-
-        //
-        // 6502
-        //
     }
 
     @SuppressWarnings("unchecked")
@@ -272,9 +258,11 @@ public class App {
             // String inputFile = "src/test/resources/riscvasm/examples/compiler_scratchpad_2.s";
 
             // For the compiler
-            String inputFile = "C:/Users/lapto/dev/java/cpp_compiler/generated_riscv_assembly.s";
+            // String inputFile = "C:/Users/lapto/dev/java/cpp_compiler/generated_riscv_assembly.s";
 
             // String inputFile = "src/test/resources/riscvelf/factorial/factorial.s";
+
+            String inputFile = "src\\test\\resources\\riscvasm\\chipinventor\\sample_0.s";
 
             // @formatter:on
 
@@ -307,8 +295,8 @@ public class App {
             LinkerScriptParser linkerScriptParser = new LinkerScriptParser();
             linkerScriptParser.parseLinkerScript(sectionMap);
 
-            //
             // assemble
+            //
             //
 
             RiscVAssembler assembler = new RiscVAssembler(sectionMap, dummySection);
@@ -329,8 +317,8 @@ public class App {
             // the raw listener just prints the AST to the console
             // RawOutputListener listener = new RawOutputListener();
 
-            //
             // assemble to machine code
+            //
             //
 
             // reset the offsets in the sectionMap
@@ -400,7 +388,6 @@ public class App {
 
             // set stack pointer
             // stackPointerValue = 0x00020000;
-
         }
 
         // read the machine code from an elf file
@@ -412,8 +399,8 @@ public class App {
 
             // elf.setFile("/Users/lapto/dev/riscv/libc_test/a.out");
             // elf.setFile("src/test/resources/riscvelf/factorial.out");
-            // elf.setFile("C:/Users/lapto/dev/c/zork/a.out");
-            // elf.setFile("src/test/resources/riscvelf/zork/zork.elf");
+            //elf.setFile("C:/Users/lapto/dev/c/zork/a.out");
+             elf.setFile("src/test/resources/riscvelf/zork/zork.elf");
             // elf.setFile("C:/Users/lapto/dev/machine_learning/neural_network/NeuralNetworkInAllLangs/C/build/cmain.elf");
             // elf.setFile("C:/Users/lapto/dev/riscv/egos/src/P0_Hello_World/hello.elf");
             // elf.setFile("C:/Users/lapto/dev/VHDL/neorv32/sw/example/demo_cfu/main.elf");
@@ -835,14 +822,14 @@ public class App {
 
         }
 
-        //
         // emulate
+        //
         //
 
         CPU cpu = emulate(memory, startAddress, globalPointerValue, stackPointerValue);
 
-        //
         // post emulation
+        //
         //
 
         // DEBUG output all registers
@@ -876,7 +863,6 @@ public class App {
             addr = 0x10058L;
             value = singleCycleCPU.memory.readLong(addr, ByteOrder.LITTLE_ENDIAN);
             logger.info(ByteArrayUtil.byteToHex(value, null, "%1$016X"));
-
         }
 
         // System.out.println("done");
@@ -1107,6 +1093,16 @@ public class App {
 
         // create build folder
         Files.createDirectories(Paths.get("build"));
+
+        // //
+        // // MIPS
+        // //
+
+        // // args = new String[1];
+        // String inputFile = "src/test/resources/mipsasm/examples/basic_example.asm";
+        // // String inputFile = "src/test/resources/mipsasm/instructions/add.asm";
+        // args[0] = inputFile;
+        // mainMIPS(args);
 
         // the first step is always to let the preprocessor resolve .include
         // instructions. Let the compiler run on the combined file in a second step!

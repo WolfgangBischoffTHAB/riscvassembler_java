@@ -64,6 +64,48 @@ public class RV32IBaseIntegerInstructionSetDecoderTest {
         System.out.println(asmLine);
     }
 
+
+    @Test
+    public void testDecodeMle32() {
+
+        // ARRANGE
+
+        // // vle8.v   vd, (rs1), vm
+        // // vle8.v   v0, 0(a0), 1
+        // int vm = 0b1; // vmasking
+        // int rs1 = RISCVRegister.REG_A0.getIndex();
+        // int width = 0b000;
+        // int vd = RISCVRegister.REG_V0.getIndex();
+        // int opcode = 0b0000111;
+
+        // int instruction = (0b000 << 29) | (0b0 << 28) | (0b00 << 26) | (vm << 25) | (0b00000 << 20) | (rs1 << 15) | (width << 12) | (vd << 7) | (opcode << 0);
+
+        // 0x000797f7
+        int instruction = 0x800797f7;
+
+        int XLEN = 32;
+        RV32IBaseIntegerInstructionSetDecoder decoder = new RV32IBaseIntegerInstructionSetDecoder(XLEN);
+
+        // ACT
+
+        AsmLine<Register> asmLine = new AsmLine<>();
+        decoder.processUncompressedInstruction(asmLine, instruction);
+
+        // ASSERT
+
+        assertEquals(asmLine.instruction, instruction);
+        assertEquals(asmLine.machineCode, instruction);
+        assertEquals(asmLine.mnemonic, Mnemonic.I_MLE32_M);
+        // assertEquals(asmLine.rvvMasking, vm == 1 ? true : false);
+        assertEquals(asmLine.register_0, RISCVRegister.REG_RVM15);
+        assertEquals(asmLine.numeric_1.longValue(), (long) 0x800);
+        assertEquals(asmLine.register_2, RISCVRegister.REG_A5);
+
+        // DEBUG
+
+        System.out.println(asmLine);
+    }
+
     // @Test
     // public void testDecodeVSetVli() {
 

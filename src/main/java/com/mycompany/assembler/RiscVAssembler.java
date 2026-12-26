@@ -4,11 +4,11 @@ import java.io.BufferedWriter;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.ByteOrder;
 import java.util.BitSet;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.antlr.v4.parse.v3TreeGrammarException;
 import org.antlr.v4.runtime.ANTLRErrorListener;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -31,7 +31,6 @@ import com.mycompany.data.RISCVRegister;
 import com.mycompany.data.Section;
 import com.mycompany.encoder.AsmInstructionEncoder;
 import com.mycompany.encoder.Encoder;
-import com.mycompany.encoder.MnemonicEncoder;
 import com.mycompany.encoder.RISCVEncoder;
 import com.mycompany.encoder.RISCVMnemonicEncoder;
 import com.mycompany.optimize.BaseOptimizer;
@@ -64,7 +63,6 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
 
     private static final Logger logger = LoggerFactory.getLogger(RiscVAssembler.class);
 
-    // private static final boolean OUTPUT_MACHINE_CODE = false;
     private static final boolean OUTPUT_MACHINE_CODE = true;
 
     private static final boolean RESOLVE_NOP_TO_NONSENSE_ADDI = true;
@@ -109,6 +107,7 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
         encoder.asmInstructionEncoder = asmInstructionEncoder;
     }
 
+    @SuppressWarnings("unchecked")
     public void assemble(Map<String, Section> sectionMap, String asmInputFile) throws IOException {
 
         // set default section
@@ -443,7 +442,6 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
         // throw an exception for now
         //
 
-        @SuppressWarnings("rawtypes")
         LiOptimizer liOptimizer = new LiOptimizer();
         liOptimizer.modify(asmLines, sectionMap);
 
@@ -507,10 +505,10 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
         // DEBUG
         BaseOptimizer.outputLabelAddressMap(labelAddressMap);
 
-        // // DEBUG
+        // // DEBUG - print all asm lines
         // System.out.println("\n\n\n");
-        // for (final AsmLine asmLine<?> : asmLines) {
-        // System.out.println(asmLine);
+        // for (final AsmLine asmLine : asmLines) {
+        //     System.out.println(asmLine);
         // }
 
         //
@@ -673,6 +671,7 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
 
             outputMachineCodeToTextFile(sectionMap);
             outputMachineCodeToBinaryFile(sectionMap);
+            outputNEORV32CodeToBootloaderFile(sectionMap);
         }
 
         // byte[] byteArray = encoder.getByteArrayOutStream().toByteArray();
@@ -686,12 +685,113 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
         // throw new RuntimeException();
     }
 
+    /**
+     * NEORV32 bin file for the bootloader
+     *
+     * <pre>
+     * /c/Users/lapto/dev/VHDL/neorv32-setups/neorv32/sw/example/binary_creation_test
+     * ../../../sw/image_gen/image_gen.exe -t app_bin -i .text.bin -o neorv32_exe.bin
+     * </pre>
+     *
+     * @param sectionMap
+     * @throws IOException
+     */
+    private void outputNEORV32CodeToBootloaderFile(Map<String,Section> sectionMap) throws IOException {
+
+        for (Map.Entry<String, Section> entry : sectionMap.entrySet()) {
+
+            Section section = entry.getValue();
+
+            String sectionName = section.name;
+            String filename = "build//" + sectionName + "_neorv32_exe.bin";
+
+            System.out.println(filename);
+
+            // add zeroes to the end in order to arrive at a size that is a multitude of 32 bit words
+            while ((section.byteArrayOutStream.size() % 4) != 0) {
+                section.byteArrayOutStream.write(0x00);
+            }
+
+            byte[] sectionByteArray = section.byteArrayOutStream.toByteArray();
+
+            int checksum = 0;
+            // byte tempBuffer[] = new byte[4];
+
+            // compute checksum
+            for (int i = 0; i < sectionByteArray.length; i += 4) {
+
+                // System.arraycopy(sectionByteArray, i, tempBuffer, 0, 4);
+                // ByteArrayUtil.bytesToHexLittleEndian(tempBufferOutput)
+
+                int value = ByteArrayUtil.fourByteToInt(sectionByteArray[i + 0], sectionByteArray[i + 1], sectionByteArray[i + 2], sectionByteArray[i + 3], ByteOrder.LITTLE_ENDIAN);
+                checksum += value;
+            }
+
+            checksum = ~checksum;
+
+            //try (java.io.BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(filename))) {
+            try (FileOutputStream bufferedWriter = new FileOutputStream(filename)) {
+                // stream.write(byteArray);
+
+                // header: signature (magic-word, 0xB007C0DE)
+                // bufferedWriter.write(0xB0);
+                // bufferedWriter.write(0x07);
+                // bufferedWriter.write(0xC0);
+                // bufferedWriter.write(0xDE);
+
+                bufferedWriter.write(0xDE);
+                bufferedWriter.write(0xC0);
+                bufferedWriter.write(0x07);
+                bufferedWriter.write(0xB0);
+
+                // header: size in bytes
+                byte[] sizeInBytes = ByteArrayUtil.intToFourByte(sectionByteArray.length, ByteOrder.LITTLE_ENDIAN);
+                bufferedWriter.write(sizeInBytes[0]);
+                bufferedWriter.write(sizeInBytes[1]);
+                bufferedWriter.write(sizeInBytes[2]);
+                bufferedWriter.write(sizeInBytes[3]);
+
+                // header: checksum (sum complement)
+                byte[] checksumAsByteArray = ByteArrayUtil.intToFourByte(checksum, ByteOrder.LITTLE_ENDIAN);
+                //byte[] checksumAsByteArray = ByteArrayUtil.intToFourByte(checksum, ByteOrder.BIG_ENDIAN);
+                bufferedWriter.write(checksumAsByteArray[0]);
+                bufferedWriter.write(checksumAsByteArray[1]);
+                bufferedWriter.write(checksumAsByteArray[2]);
+                bufferedWriter.write(checksumAsByteArray[3]);
+
+                byte tempBufferOutput[] = new byte[4];
+
+                // // over each individual word
+                // for (int i = 0; i < sectionByteArray.length; i += 4) {
+
+                //     // copy out of sectionByteArray into tempBuffer
+                //     System.arraycopy(sectionByteArray, i, tempBufferOutput, 0, 4);
+
+                //     // DEBUG
+                //     // System.out.println(ByteArrayUtil.bytesToHexLittleEndian(tempBufferOutput));
+
+                //     // only output a single word
+                //     String sectionByteArrayAsString = ByteArrayUtil.bytesToHexLittleEndian(tempBufferOutput);
+                //     bufferedWriter.write(sectionByteArrayAsString);
+                //     bufferedWriter.write("\n");
+                // }
+
+                bufferedWriter.write(sectionByteArray);
+
+                bufferedWriter.flush();
+            }
+        }
+    }
+
     private void outputMachineCodeToTextFile(Map<String, Section> sectionMap) throws IOException {
 
         for (Map.Entry<String, Section> entry : sectionMap.entrySet()) {
 
             Section section = entry.getValue();
-            outputMachineCodeToFile(section);
+            String sectionName = section.name;
+            String filename = "build//" + sectionName + ".s";
+
+            outputMachineCodeToFile(section, filename);
         }
     }
 
@@ -766,10 +866,9 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
      * @param section
      * @throws IOException
      */
-    private void outputMachineCodeToFile(Section section) throws IOException {
+    private void outputMachineCodeToFile(final Section section, final String filename) throws IOException {
 
-        String sectionName = section.name;
-
+        // add zeroes to the end in order to arrive at a size that is a multitude of 32 bit words
         while ((section.byteArrayOutStream.size() % 4) != 0) {
             section.byteArrayOutStream.write(0x00);
         }
@@ -777,7 +876,7 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
         byte[] sectionByteArray = section.byteArrayOutStream.toByteArray();
 
         try (java.io.BufferedWriter bufferedWriter = new BufferedWriter(
-                new FileWriter("build//" + sectionName + ".s"))) {
+                new FileWriter(filename))) {
 
             byte tempBuffer[] = new byte[4];
 
@@ -785,6 +884,7 @@ public class RiscVAssembler extends BaseAssembler<RISCVRegister> {
 
                 System.arraycopy(sectionByteArray, i, tempBuffer, 0, 4);
 
+                // DEBUG
                 // System.out.println(ByteArrayUtil.bytesToHexLittleEndian(tempBuffer));
 
                 String sectionByteArrayAsString = ByteArrayUtil.bytesToHexLittleEndian(tempBuffer);

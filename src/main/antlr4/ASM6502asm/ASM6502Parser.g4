@@ -58,15 +58,18 @@ label :
 mnemonic :
     I_ADC | I_AND |
     I_BCC | I_BCS | I_BNE | I_BEQ | I_BPL | I_BMI | I_BVC | I_BVS |
-    I_CLC |
-    I_INC |
-    I_JMP |
-    I_LDA |
-    I_SEC | I_STA
+    I_CLC | I_CPY |
+    I_DEX | I_DEY |
+    I_INC | I_INX | I_INY |
+    I_JMP | I_JSR |
+    I_LDA | I_LDX | I_LDY |
+    I_SEC | I_STA | I_STX | I_STY |
+    I_TAX | I_TAY
     ;
 
 params :
-    param
+      param
+    | params COMMA param
     ;
 
 param :
